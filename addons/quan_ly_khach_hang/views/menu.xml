@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu: Customer Management -->
+    <menuitem id="menu_quan_ly_khach_hang_root"
+              name="Quản lý Khách hàng"
+              sequence="10"
+              web_icon="quan_ly_khach_hang,static/description/icon.png"/>
+
+    <!-- Main Menu: Customers -->
+    <menuitem id="menu_khach_hang"
+              name="Khách hàng"
+              parent="menu_quan_ly_khach_hang_root"
+              action="action_khach_hang"
+              sequence="10"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_cau_hinh"
+              name="Cấu hình"
+              parent="menu_quan_ly_khach_hang_root"
+              sequence="100"
+              groups="base.group_system"/>
+
+    <!-- Configuration Submenu: Customer Sources -->
+    <menuitem id="menu_nguon_khach_hang"
+              name="Nguồn Khách hàng"
+              parent="menu_cau_hinh"
+              action="action_nguon_khach_hang"
+              sequence="10"/>
+
+    <!-- Configuration > Customer Tags -->
+    <record id="action_partner_category" model="ir.actions.act_window">
+        <field name="name">Thẻ khách hàng</field>
+        <field name="res_model">res.partner.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo thẻ phân loại khách hàng mới
+            </p>
+            <p>
+                Quản lý các thẻ để phân loại khách hàng như VIP, Khách hàng thân thiết, 
+                Tiềm năng, Blacklist, v.v.
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_partner_category"
+              name="Thẻ khách hàng"
+              parent="menu_cau_hinh"
+              action="action_partner_category"
+              sequence="20"/>
+
+    <!-- Configuration > Contact Titles --> 
+    <record id="action_partner_title" model="ir.actions.act_window">
+        <field name="name">Xưng hô</field>
+        <field name="res_model">res.partner.title</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo danh xưng mới
+            </p>
+            <p>
+                Quản lý các danh xưng như Ông, Bà, Cô, Anh, Chị, 
+                Giáo sư, Tiến sĩ, v.v.
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_partner_title"
+              name="Xưng hô"
+              parent="menu_cau_hinh"
+              action="action_partner_title"
+              sequence="30"/>
+
+    <!-- Configuration > Industries -->
+    <record id="action_partner_industry" model="ir.actions.act_window">
+        <field name="name">Lĩnh vực</field>
+        <field name="res_model">res.partner.industry</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo lĩnh vực kinh doanh mới
+            </p>
+            <p>
+                Quản lý các lĩnh vực như Công nghệ thông tin, Bất động sản, 
+                Du lịch, Chế tạo, Dịch vụ tài chính, v.v.
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_partner_industry"
+              name="Lĩnh vực"
+              parent="menu_cau_hinh"
+              action="action_partner_industry"
+              sequence="40"/>
+
+    <!-- Configuration > Countries -->
+    <record id="action_country" model="ir.actions.act_window">
+        <field name="name">Quốc gia</field>
+        <field name="res_model">res.country</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Quản lý quốc gia
+            </p>
+            <p>
+                Danh sách các quốc gia để sử dụng trong địa chỉ khách hàng.
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_country"
+              name="Quốc gia"
+              parent="menu_cau_hinh"
+              action="action_country"
+              sequence="50"/>
+
+
+    <!-- Configuration > Country States - Professional Form View -->
+    <record id="view_country_state_form_custom" model="ir.ui.view">
+        <field name="name">res.country.state.form.custom</field>
+        <field name="model">res.country.state</field>
+        <field name="arch" type="xml">
+            <form string="Tỉnh/Thành phố">
+                <sheet>
+                    <group col="4">
+                        <field name="name" string="Tên" placeholder="Hà Nội, Hồ Chí Minh..."/>
+                        <field name="code" string="Mã" placeholder="HN, HCM..."/>
+                        <field name="country_id" string="Quốc gia" options="{'no_create': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Configuration > Country States -->
+
+    <record id="action_country_state" model="ir.actions.act_window">
+        <field name="name">Tỉnh/Thành phố</field>
+        <field name="res_model">res.country.state</field>
+        <field name="view_mode">tree,form</field>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Quản lý tỉnh/thành phố
+            </p>
+            <p>
+                Danh sách các tỉnh/thành phố để sử dụng trong địa chỉ khách hàng.
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_country_state"
+              name="Tỉnh/Thành phố"
+              parent="menu_cau_hinh"
+              action="action_country_state"
+              sequence="60"/>
+
+</odoo>

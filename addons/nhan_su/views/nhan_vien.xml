@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_nhan_vien_form" model="ir.ui.view">
+            <field name="name">nhan_vien</field>
+            <field name="model">nhan_vien</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_read_only" style="font-size:25px">Nhân viên</div>
+                        <group col="4" string="Thông tin chung">
+                            <field name="ma_dinh_danh" readonly="1" attrs="{'invisible': [('id', '=', False)]}"/>
+                            <field name="name"/>
+                            <field name="ngay_sinh"/>
+                            <field name="phong_ban_id"/>
+                            <field name="chuc_vu_id" domain="[('phong_ban_id', '=?', phong_ban_id)]"/>
+                            <field name="email"/>
+                            <field name="so_dien_thoai"/>
+                            <field name="so_bhxh"/>
+                            <field name="dia_chi_thuong_tru"/>
+                            <field name="luong_co_ban"/>
+                        </group>
+                        <group col="2" string="Chữ ký số">
+                            <field name="chu_ky_so" filename="chu_ky_filename" widget="image"/>
+                            <field name="chu_ky_filename" invisible="1"/>
+                        </group>
+                        <group col="4" string="Thông tin phòng ban">
+                            <field name="phong_ban_ids" nolabel="1" colspan="4" widget="many2many_tags"/>
+                        </group>
+                        <notebook>
+                            <page string="Chứng chỉ">
+                                <field name="chung_chi_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="ten_chung_chi"/>
+                                        <field name="noi_cap"/>
+                                        <field name="ngay_cap"/>
+                                        <field name="ngay_het_han"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Chấm công">
+                                <field name="cham_cong_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="ngay"/>
+                                        <field name="gio_vao"/>
+                                        <field name="gio_ra"/>
+                                        <field name="trang_thai"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Lịch sử công tác">
+                                <field name="lich_su_cong_tac_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="tu_ngay"/>
+                                        <field name="den_ngay"/>
+                                        <field name="vi_tri_cu"/>
+                                        <field name="phong_ban_cu"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <!-- Chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                        <field name="activity_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_nhan_vien_tree" model="ir.ui.view">
+            <field name="name">nhan_vien</field>
+            <field name="model">nhan_vien</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="ma_dinh_danh"/>
+                    <field name="name"/>
+                    <field name="ngay_sinh"/>
+                    <field name="email"/>
+                    <field name="luong_co_ban"/>
+                    <field name="phong_ban_id" widget="badge"/>
+                    <field name="chuc_vu_id" widget="badge"/>
+                    <field name="phong_ban_ids" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="nhan_vien_search">
+            <field name="model">nhan_vien</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="ma_dinh_danh"/>
+                    <field name="name"/>
+                    <field name="chuc_vu_id"/>
+                    <field name="ngay_sinh"/>
+                    <field name="email"/>
+                    <field name="luong_co_ban"/>
+                    <field name="phong_ban_ids"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_nhan_vien" model="ir.actions.act_window">
+            <field name="name">Nhân viên</field>
+            <field name="res_model">nhan_vien</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="nhan_vien_search"/>
+        </record>
+    </data>
+</odoo>

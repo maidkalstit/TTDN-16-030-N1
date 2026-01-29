@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========== REPORT: TOP EMPLOYEES BY SALES ========== -->
+    
+    <!-- Graph View for Employee Performance -->
+    <record id="view_nhan_vien_graph_sales" model="ir.ui.view">
+        <field name="name">nhan_vien.graph.sales</field>
+        <field name="model">nhan_vien</field>
+        <field name="arch" type="xml">
+            <graph string="Top Nhân viên xuất sắc" type="bar">
+                <field name="name" type="row"/>
+                <field name="total_sales" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Pivot View for Employee Performance -->
+    <record id="view_nhan_vien_pivot_sales" model="ir.ui.view">
+        <field name="name">nhan_vien.pivot.sales</field>
+        <field name="model">nhan_vien</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Doanh số Nhân viên">
+                <field name="name" type="row"/>
+                <field name="phong_ban_ids" type="col"/>
+                <field name="total_sales" type="measure"/>
+                <field name="hop_dong_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- Action for Employee Analytics -->
+    <record id="action_nhan_vien_analytics" model="ir.actions.act_window">
+        <field name="name">Thống kê Nhân viên</field>
+        <field name="res_model">nhan_vien</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="domain">[('total_sales', '>=', 0)]</field>  <!-- Show all employees -->
+        <field name="context">{'search_default_group_by_phong_ban': 1}</field>
+    </record>
+    
+    <!-- Menu Item for Analytics -->
+    <menuitem id="menu_nhan_vien_analytics"
+              name="📊 Thống kê Hiệu quả"
+              parent="menu_root_hop_dong"
+              action="action_nhan_vien_analytics"
+              sequence="100"/>
+
+</odoo>

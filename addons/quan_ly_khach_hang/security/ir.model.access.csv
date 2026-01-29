@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customer_source_user,customer.source.user,model_customer_source,base.group_user,1,1,1,0
+access_customer_source_manager,customer.source.manager,model_customer_source,base.group_system,1,1,1,1
+access_res_partner_customer_user,res.partner.customer.user,base.model_res_partner,base.group_user,1,1,1,0
+access_res_partner_customer_manager,res.partner.customer.manager,base.model_res_partner,base.group_system,1,1,1,1

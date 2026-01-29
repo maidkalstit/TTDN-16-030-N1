@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_khach_hang_kanban_inherit" model="ir.ui.view">
+        <field name="name">res.partner.kanban.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban//field[@name='display_name']" position="after">
+                <field name="potential_score"/>
+                <field name="source_id"/>
+                <field name="account_manager_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_khach_hang_tree_inherit" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='display_name']" position="after">
+                <field name="phone" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="city" optional="hide"/>
+                <field name="account_manager_id" optional="show"/>
+                <field name="source_id" optional="show"/>
+                <field name="potential_score" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_khach_hang_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+     
+            
+            <xpath expr="//sheet" position="inside">
+                <field name="ai_card_filename" invisible="1"/>
+                <field name="is_company" invisible="1"/>
+                
+                <group name="ai_upload_section" string="📸 AI Business Card Upload" col="2">
+                    <field name="ai_image_card" 
+                           filename="ai_card_filename"
+                           widget="image" 
+                           nolabel="1"
+                           options="{'size': [150, 150]}"/>
+                    
+                    <group>
+                        <field name="source_id" options="{'no_create_edit': True}"/>
+                        <field name="account_manager_id" options="{'no_create': True}"/>
+                        <field name="potential_score"/>
+                    </group>
+                </group>
+            </xpath>
+            
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="account_manager_id" 
+                       string="Nhân viên phụ trách"
+                       options="{'no_create': True}"
+                       placeholder="Chọn nhân viên..."/>
+                <field name="source_id" options="{'no_create_edit': True}"/>
+                <field name="main_industry" 
+                       placeholder="Công nghệ, Bất động sản..." 
+                       attrs="{'invisible': [('is_company', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_khach_hang_form_quick" model="ir.ui.view">
+        <field name="name">res.partner.form.quick</field>
+        <field name="model">res.partner</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form string="Tạo khách hàng nhanh">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="Tên khách hàng..." required="1"/>
+                            <field name="company_type" widget="radio" options="{'horizontal': true}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group>
+                            <field name="account_manager_id" options="{'no_create': True}"/>
+                            <field name="source_id" options="{'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_khach_hang_search_inherit" model="ir.ui.view">
+        <field name="name">res.partner.filter.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="source_id"/>
+                <field name="main_industry"/>
+                <field name="account_manager_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_khach_hang" model="ir.actions.act_window">
+        <field name="name">Khách hàng</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{"search_default_customer": 1, "res_partner_search_mode": "customer"}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo khách hàng mới
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_kanban_rank_inherit" model="ir.ui.view">
+        <field name="name">res.partner.kanban.rank.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="customer_rank_level"/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_kanban_details')]//strong[hasclass('o_kanban_record_title')]" position="after">
+                <div t-if="record.customer_rank_level.raw_value" class="mt-1">
+                    <span t-attf-class="badge badge-pill badge-{{ record.customer_rank_level.raw_value == 'diamond' ? 'primary' : 
+                                         record.customer_rank_level.raw_value == 'platinum' ? 'success' : 
+                                         record.customer_rank_level.raw_value == 'gold' ? 'warning' : 
+                                         record.customer_rank_level.raw_value == 'silver' ? 'info' : 'secondary' }}"
+                          style="font-size: 11px; padding: 3px 8px;">
+                        
+                        <i t-attf-class="fa fa-{{ record.customer_rank_level.raw_value == 'diamond' ? 'gem' : 'star' }}"/> 
+                        
+                        <t t-esc="record.customer_rank_level.value"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_rank_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.rank.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <field name="customer_rank_level" widget="statusbar" 
+                           statusbar_visible="bronze,silver,gold,platinum,diamond"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>
